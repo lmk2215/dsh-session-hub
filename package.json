@@ -1,0 +1,60 @@
+{
+  "name": "dsh-session-hub",
+  "version": "1.0.0",
+  "description": "DSH 跨会话中枢插件：在项目文件夹内由主导会话统一分发任务、派生分支 Bot 会话、跨会话发消息/广播通知与自动回传结果。",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lmk2215/dsh-session-hub.git"
+  },
+  "homepage": "https://github.com/lmk2215/dsh-session-hub#readme",
+  "bugs": {
+    "url": "https://github.com/lmk2215/dsh-session-hub/issues"
+  },
+  "type": "module",
+  "main": "./host/index.js",
+  "exports": {
+    ".": "./host/index.js",
+    "./client": "./client/client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "host",
+    "client",
+    "skills",
+    "scripts/install-dsh-plugin.mjs",
+    "cordis.patch.yml",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\"",
+    "install:dsh": "node ./scripts/install-dsh-plugin.mjs",
+    "uninstall:dsh": "node ./scripts/install-dsh-plugin.mjs --uninstall"
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "dsh-plugin",
+    "cross-session",
+    "session-hub",
+    "multi-agent",
+    "bot-orchestration"
+  ],
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar"
+      ]
+    }
+  }
+}

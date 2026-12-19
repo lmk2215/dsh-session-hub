@@ -1,0 +1,12 @@
+- insert:
+    - id: session-hub
+      name: dsh-session-hub
+      config:
+        defaultAutoReport: true
+        strictProjectScope: true
+        maxPairMessagesPerWindow: 12
+        rateLimitWindowMs: 30000
+        autoReportDebounceMs: 450
+        maxAutoReportChars: 2400
+        injectContextCard: true
+        enableWebPanel: true
